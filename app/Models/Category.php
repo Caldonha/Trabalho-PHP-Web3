@@ -11,7 +11,13 @@ class Category extends Model
     protected $fillable = [
         'user_id',
         'title',
-        'description'
+        'description',
+        'color',
+        'active'
+    ];
+
+    protected $casts = [
+        'active' => 'boolean',
     ];
 
     public function user()

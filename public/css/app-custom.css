@@ -1,0 +1,105 @@
+/* Custom theme on top of Bootstrap 5 (Dark) */
+:root{
+  --sl-primary: #7c4dff; /* accent purple */
+  --sl-primary-2: #5a35e0;
+  --sl-secondary: #00d4ff; /* cyan */
+  --sl-surface: #15171c; /* cards/backgrounds */
+  --sl-surface-2: #0f1116; /* darker */
+  --sl-border: rgba(255,255,255,.08);
+}
+
+html,body{height:100%;}
+body{
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(124,77,255,.15), transparent 60%),
+              radial-gradient(1200px 600px at 90% -10%, rgba(0,212,255,.12), transparent 60%),
+              linear-gradient(180deg, #0b0d12, #0b0d12 200px, #0c0f14 100%);
+}
+
+.navbar{
+  background-color: rgba(10,12,18, .85) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--sl-border);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Reduce top spacing now that navbar is fixed */
+.app-main{ padding-top: 72px; }
+
+.card{
+  background: linear-gradient(180deg, var(--sl-surface), var(--sl-surface-2));
+  border: 1px solid var(--sl-border);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.card-header{
+  background: linear-gradient(90deg, rgba(124,77,255,.15), rgba(0,212,255,.12));
+  border-bottom: 1px solid var(--sl-border);
+}
+.card-header-gradient{
+  background: linear-gradient(90deg, rgba(124,77,255,.22), rgba(0,212,255,.18));
+}
+.input-group-text{
+  background-color: #0e1118;
+  border-color: var(--sl-border);
+  color: #dee2e6;
+}
+.card-footer{
+  border-top: 1px solid var(--sl-border);
+}
+
+.table{ border-color: var(--sl-border) !important; }
+.table thead th{ border-bottom-color: var(--sl-border) !important; }
+.table-hover tbody tr:hover{
+  background-color: rgba(124,77,255,.09) !important;
+}
+
+.btn-primary{
+  background: linear-gradient(180deg, var(--sl-primary), var(--sl-primary-2));
+  border-color: transparent;
+}
+.btn-primary:focus, .btn-primary:hover{ filter: brightness(1.05); }
+
+.btn-secondary{
+  background: linear-gradient(180deg, #2f3646, #282f3e);
+  border-color: transparent;
+}
+
+.form-control, .form-select{
+  background-color: #0e1118;
+  border-color: var(--sl-border);
+  color: #dee2e6;
+}
+.form-control:focus, .form-select:focus{
+  box-shadow: 0 0 0 .25rem rgba(124,77,255,.25);
+  border-color: rgba(124,77,255,.55);
+}
+
+.dropdown-menu{
+  background-color: #0f1218;
+  border: 1px solid var(--sl-border);
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+}
+.dropdown-item{
+  color: #d0d4da;
+}
+.dropdown-item:hover{ background-color: rgba(124,77,255,.15); }
+
+.alert{
+  border: 1px solid var(--sl-border);
+  box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+footer.footer{
+  background-color: rgba(10,12,18,.9);
+  border-top: 1px solid var(--sl-border);
+  box-shadow: 0 -6px 30px rgba(0,0,0,.25);
+}
+
+.pagination .page-link{
+  background-color: #0e1118;
+  border-color: var(--sl-border);
+  color: #d0d4da;
+}
+.pagination .page-item.active .page-link{
+  background-color: var(--sl-primary);
+  border-color: transparent;
+}

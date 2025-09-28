@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -24,5 +25,6 @@ Route::middleware(['auth'])
         Route::get('/profile/edit', [UserController::class, 'edit'])->name('user.edit');
         Route::put('/profile', [UserController::class, 'update'])->name('user.update');
         Route::resource('/categories', CategoryController::class);
+        Route::resource('/products', ProductController::class);
     });
 

@@ -11,26 +11,17 @@ class CategoryController extends Controller
 {
     public function __construct(public CategoryServices $categoryServices){}
 
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $categories = $this->categoryServices->index();
         return view('app.categories.index', compact('categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('app.categories.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(CategoryRequest $request)
     {
         $data = $request->validated();
@@ -38,35 +29,37 @@ class CategoryController extends Controller
         return redirect()->route('categories.create')->with('success', 'Categoria criada com sucesso!');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Category $category)
     {
-        //
+        $this->authorizeOwnership($category);
+        return view('app.categories.show', compact('category'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Category $category)
     {
-        //
+        $this->authorizeOwnership($category);
+        return view('app.categories.edit', compact('category'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Category $category)
+    public function update(CategoryRequest $request, Category $category)
     {
-        //
+        $this->authorizeOwnership($category);
+        $data = $request->validated();
+        $this->categoryServices->update($category, $data);
+        return redirect()->route('categories.index')->with('success', 'Categoria atualizada com sucesso!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Category $category)
     {
-        //
+        $this->authorizeOwnership($category);
+        $this->categoryServices->destroy($category);
+        return redirect()->route('categories.index')->with('success', 'Categoria excluída com sucesso!');
+    }
+
+    private function authorizeOwnership(Category $category): void
+    {
+        if ($category->user_id !== auth()->id()) {
+            abort(403);
+        }
     }
 }

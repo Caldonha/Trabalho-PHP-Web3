@@ -10,3 +10,53 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Breadcrumb modern styling */
+.breadcrumb-modern {
+  --bc-bg: rgba(255,255,255,0.03);
+  --bc-border: rgba(255,255,255,0.08);
+  --bc-color: #9aa4b2;
+  --bc-color-hover: #d1d5db;
+  --bc-separator: rgba(255,255,255,0.15);
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  background: var(--bc-bg);
+  border: 1px solid var(--bc-border);
+}
+.breadcrumb-modern .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--bc-separator);
+}
+.breadcrumb-modern .breadcrumb-item a {
+  color: var(--bc-color);
+  text-decoration: none;
+}
+.breadcrumb-modern .breadcrumb-item a:hover {
+  color: var(--bc-color-hover);
+}
+.breadcrumb-modern .breadcrumb-item.active {
+  color: var(--bc-color-hover);
+  font-weight: 600;
+}
+.breadcrumb-modern .icon svg {
+  vertical-align: middle;
+  opacity: .8;
+}
+.card-header-gradient{
+  background: linear-gradient(90deg, #2a2a72, #009ffd);
+}
+.card-header-gradient .btn{ border-color: rgba(255,255,255,0.5); }
+/* Inputs dark subtle */
+.form-control, .form-select, .input-group-text{
+  background-color: #121317;
+  color: #e6e6e6;
+  border-color: #2a2d36;
+}
+.form-control:focus, .form-select:focus{
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 .25rem rgba(108,99,255,.15);
+}
+/* Switch alignment tweak */
+.form-check-input:checked{
+  background-color: #6c63ff;
+  border-color: #6c63ff;
+}
